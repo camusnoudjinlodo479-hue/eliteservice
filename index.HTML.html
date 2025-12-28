@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Service - Commande en ligne</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        .sticky-total {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: #1a1a1a; color: #00d4ff;
+            padding: 15px; border-bottom: 3px solid #00d4ff;
+        }
+        .qty-input { width: 80px; font-weight: bold; }
+        .category-head { background-color: #f8f9fa; font-weight: bold; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div class="sticky-total shadow-lg">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">🛒 TOTAL ELITE SERVICE :</h4>
+            <h3 class="mb-0"><span id="total-general">0</span> FCFA</h3>
+        </div>
+    </div>
+
+    <div class="container mt-4 mb-5">
+        <div class="text-center mb-4">
+            <h1 class="display-5 fw-bold text-primary">ELITE SERVICE</h1>
+            <p class="text-muted">Commandez vos boissons en quelques clics</p>
+        </div>
+        
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Désignation</th>
+                        <th>Prix (Unité)</th>
+                        <th>Quantité</th>
+                    </tr>
+                </thead>
+                <tbody id="liste-boissons">
+                    <tr class="category-head"><td colspan="3">🍻 BIÈRES</td></tr>
+                    <tr><td>Flag</td><td><span class="prix">6100</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>La Béninoise (0.66)</td><td><span class="prix">6100</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>La Béninoise (0.33)</td><td><span class="prix">6700</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Beaufort (0.50)</td><td><span class="prix">6100</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Beaufort (0.33)</td><td><span class="prix">8900</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Chill (0.50)</td><td><span class="prix">5200</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Chill (0.33)</td><td><span class="prix">6700</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Pils Togo (0.66)</td><td><span class="prix">7800</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Pils Togo (0.33)</td><td><span class="prix">9500</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>BB Lager (0.66)</td><td><span class="prix">7800</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>BB Lager (0.33)</td><td><span class="prix">9500</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Castel</td><td><span class="prix">5200</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Dopel Noir</td><td><span class="prix">6100</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Awoyo</td><td><span class="prix">9200</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Pils Bénin</td><td><span class="prix">6900</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Eku</td><td><span class="prix">11500</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+
+                    <tr class="category-head"><td colspan="3">🥤 SUCRERIES</td></tr>
+                    <tr><td>Sucrerie (0.50)</td><td><span class="prix">4300</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Sucrerie (0.33)</td><td><span class="prix">4700</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Coca/Sprite/Fanta (Carnet)</td><td><span class="prix">5500</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Malta Café</td><td><span class="prix">6700</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+
+                    <tr class="category-head"><td colspan="3">⚡ ÉNERGIE & LUXE</td></tr>
+                    <tr><td>Guinness / Vody</td><td><span class="prix">12600</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Dopel Energy / XXL</td><td><span class="prix">9700</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Racine / Desperado</td><td><span class="prix">9000</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Rox</td><td><span class="prix">12000</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Heineken (Carnet)</td><td><span class="prix">7700</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                    <tr><td>Heineken (Bouteille)</td><td><span class="prix">17500</span></td><td><input type="number" class="form-control qty-input" min="0" value="0" oninput="calculerTotal()"></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4 p-3 border rounded bg-light">
+            <label class="form-label fw-bold">📍 Adresse ou détails de livraison :</label>
+            <textarea id="adresse" class="form-control" rows="2" placeholder="Ex: Cotonou, quartier X, maison Y..."></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-lg w-100 mt-4 shadow" onclick="envoyerWhatsApp()">
+            🚀 Envoyer la commande à Elite Service
+        </button>
+    </div>
+
+    <script>
+        function calculerTotal() {
+            let total = 0;
+            const lignes = document.querySelectorAll("#liste-boissons tr");
+            lignes.forEach(l => {
+                const p = l.querySelector(".prix"), q = l.querySelector(".qty-input");
+                if(p && q) total += (parseInt(p.innerText) * (parseInt(q.value) || 0));
+            });
+            document.getElementById("total-general").innerText = total.toLocaleString('fr-FR');
+        }
+
+        function envoyerWhatsApp() {
+            const total = document.getElementById("total-general").innerText;
+            const adresse = document.getElementById("adresse").value;
+            if (total === "0") return alert("Choisissez un produit !");
+
+            let msg = "*NOUVELLE COMMANDE - ELITE SERVICE*\n---\n";
+            document.querySelectorAll("#liste-boissons tr").forEach(l => {
+                const n = l.cells[0]?.innerText, q = l.querySelector(".qty-input")?.value;
+                if (q > 0) msg += `✅ ${n} : x${q}\n`;
+            });
+            msg += `\n💰 *TOTAL : ${total} FCFA*`;
+            if(adresse) msg += `\n📍 *LIVRAISON :* ${adresse}`;
+            
+            window.open(`https://wa.me/2290195327639?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
